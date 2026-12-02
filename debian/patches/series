@@ -2,3 +2,5 @@
 #04_use_doc-base.patch
 disable_package_search.patch
 CVE-2025-3155.patch
+sandbox-escape-1-no-ghelp-proc.patch
+sandbox-escape-2-no-external-resources.patch

@@ -1,3 +1,12 @@
+yelp (42.2-4+deb13u1) trixie-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * sandbox escape via ghelp: URIs loaded by help pages, allowing a
+    malicious help document to read arbitrary files (e.g. via /proc)
+    and exfiltrate them over the network (Closes: #1136299).
+
+ -- Aron Xu <aron@debian.org>  Thu, 28 May 2026 23:30:00 +0000
+
 yelp (42.2-4) unstable; urgency=medium
 
   * Update Homepage
