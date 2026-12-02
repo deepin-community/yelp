@@ -1,3 +1,5 @@
+debian/source_yelp.py usr/share/apport/package-hooks/
+usr/bin
 usr/share/applications
 usr/share/glib-2.0/schemas
 usr/share/icons
@@ -5,5 +7,3 @@ usr/share/locale
 usr/share/metainfo
 usr/share/yelp
 usr/share/yelp-xsl
-usr/bin
-debian/source_yelp.py usr/share/apport/package-hooks/
