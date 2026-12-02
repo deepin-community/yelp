@@ -1,0 +1,30 @@
+From: Shaun McCance <shaunm@redhat.com>
+Date: Wed, 6 May 2026 12:12:57 -0400
+Subject: Don't allow loading external resources from web pages
+
+This is an attack vector for sending data places.
+
+Origin: upstream, https://gitlab.gnome.org/GNOME/yelp/-/commit/c8c8244c8a812860782d635890c9b6c43ecc2639
+Bug: https://gitlab.gnome.org/GNOME/yelp/-/work_items/238
+Bug-Debian: https://bugs.debian.org/1136299
+
+Note: in 42.2 the web extension code lives in libyelp/web-extension/
+yelp-web-extension.c; upstream later renamed the directory to
+web-process-extension. The hunk is otherwise unchanged.
+---
+ libyelp/web-extension/yelp-web-extension.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+--- a/libyelp/web-extension/yelp-web-extension.c
++++ b/libyelp/web-extension/yelp-web-extension.c
+@@ -74,6 +74,10 @@ web_page_send_request (WebKitWebPage     *web_page,
+     const gchar *resource_uri = webkit_uri_request_get_uri (request);
+     gchar *yelp_uri, *file_path;
+
++    /* Don't allow loading external resources at all, for security */
++    if (g_str_has_prefix (resource_uri, "http://") || g_str_has_prefix (resource_uri, "https://"))
++        return TRUE;
++
+     if (!current_uri)
+         return FALSE;
+
